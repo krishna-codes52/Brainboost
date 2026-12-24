@@ -1,35 +1,24 @@
-// BrainBoost - Daily GK Quiz
+// BRAINBOOST - DAILY GK QUIZ
 
 const TOTAL_QUESTIONS = 35;
+
 const today = new Date().toLocaleDateString("en-CA");
 const STORAGE_KEY = "brainboost_" + today;
 
 let quizQuestions = [];
 let quizData = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
-let main = document.querySelector("main");
+const main = document.querySelector("main");
 
-// Convert question data into a consistent format
-function prepareQuestion(q) {
-    return {
-        english: q.question || q.english || q.questionEnglish || "",
-        hindi: q.hindi || q.questionHindi || q.question_hindi || "",
-        options: q.options || [],
-        optionsHindi: q.optionsHindi || q.hindiOptions || q.options_hindi || [],
-        answer: q.answer ?? q.correctAnswer ?? q.correct ?? q.correctIndex
-    };
-}
-
-// Select the same daily questions for everyone
+// Get questions from questions.js
 function getDailyQuestions() {
-    const bank = questionBank.map(prepareQuestion);
+    const bank = window.questionBank;
 
-    if (bank.length < TOTAL_QUESTIONS) {
-        alert("Question bank must contain at least 35 questions.");
+    if (!bank || bank.length < TOTAL_QUESTIONS) {
+        alert("Question bank not found or contains fewer than 35 questions!");
         return [];
     }
 
-    // Date-based shuffle
     let seed = Number(today.replaceAll("-", ""));
     let shuffled = [...bank];
 
@@ -42,23 +31,23 @@ function getDailyQuestions() {
     return shuffled.slice(0, TOTAL_QUESTIONS);
 }
 
-// Save progress
+// Save quiz progress
 function saveProgress() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(quizData));
 }
 
-// Start or resume quiz
+// Start quiz or resume previous attempt
 function startQuiz() {
+    quizQuestions = getDailyQuestions();
+
+    if (quizQuestions.length === 0) return;
+
     if (quizData && quizData.completed) {
         showResult();
         return;
     }
 
     if (!quizData) {
-        quizQuestions = getDailyQuestions();
-
-        if (quizQuestions.length === 0) return;
-
         quizData = {
             index: 0,
             answers: [],
@@ -66,13 +55,12 @@ function startQuiz() {
         };
 
         saveProgress();
-    } else {
-        quizQuestions = getDailyQuestions();
     }
 
     showQuestion();
 }
 
+// Display current question
 function showQuestion() {
     const index = quizData.index;
     const q = quizQuestions[index];
@@ -87,14 +75,15 @@ function showQuestion() {
     main.innerHTML = `
         <div class="quiz-card">
             <h2>Daily GK Challenge</h2>
-            <p>Question ${index + 1} of ${quizQuestions.length}</p>
+
+            <p>Question ${index + 1} of ${TOTAL_QUESTIONS}</p>
 
             <div style="background:#ddd;height:8px;border-radius:10px;">
-                <div style="background:#2563eb;width:${((index + 1) / quizQuestions.length) * 100}%;height:8px;border-radius:10px;"></div>
+                <div style="background:#2563eb;width:${((index + 1) / TOTAL_QUESTIONS) * 100}%;height:8px;border-radius:10px;"></div>
             </div>
 
-            <h3 style="margin-top:25px;">${escapeHTML(q.english)}</h3>
-            <p>${escapeHTML(q.hindi)}</p>
+            <h3 style="margin-top:25px;">${escapeHTML(q.en)}</h3>
+            <p>${escapeHTML(q.hi)}</p>
 
             <div id="options"></div>
 
@@ -110,20 +99,20 @@ function showQuestion() {
     const optionsDiv = document.getElementById("options");
 
     q.options.forEach((option, i) => {
-        const hindiOption = q.optionsHindi[i] || "";
-
         const button = document.createElement("button");
+
         button.style.display = "block";
         button.style.width = "100%";
         button.style.margin = "10px 0";
         button.style.padding = "12px";
         button.style.textAlign = "left";
         button.style.whiteSpace = "normal";
+
         button.innerHTML = `
             <strong>${String.fromCharCode(65 + i)}.</strong>
             ${escapeHTML(option)}
             <br>
-            <span>${escapeHTML(hindiOption)}</span>
+            <span>${escapeHTML(q.optionsHi[i] || "")}</span>
         `;
 
         button.onclick = () => selectAnswer(i);
@@ -132,12 +121,15 @@ function showQuestion() {
 
     if (previousAnswer) {
         lockOptions(previousAnswer.selected);
+
         document.getElementById("nextBtn").disabled = false;
         document.getElementById("skipBtn").disabled = true;
+
         showFeedback(previousAnswer);
     }
 }
 
+// Protect text displayed on the page
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -148,43 +140,34 @@ function escapeHTML(value) {
     })[char]);
 }
 
-// Check whether selected option is correct
-function isCorrect(selected, answer, options) {
-    if (typeof answer === "number") {
-        return selected === answer || selected === answer - 1;
-    }
-
-    const correctText = String(answer).trim().toLowerCase();
-    const selectedText = String(options[selected]).trim().toLowerCase();
-
-    return selectedText === correctText ||
-        String.fromCharCode(65 + selected).toLowerCase() === correctText;
-}
-
+// Select an answer
 function selectAnswer(selected) {
     const index = quizData.index;
 
     if (quizData.answers[index]) return;
 
     const q = quizQuestions[index];
-    const correct = isCorrect(selected, q.answer, q.options);
 
-    const answerRecord = {
+    // Answer is a zero-based option index
+    const correct = selected === Number(q.answer);
+
+    const record = {
         selected: selected,
         correct: correct,
         skipped: false
     };
 
-    quizData.answers[index] = answerRecord;
+    quizData.answers[index] = record;
     saveProgress();
 
     lockOptions(selected);
-    showFeedback(answerRecord);
+    showFeedback(record);
 
     document.getElementById("nextBtn").disabled = false;
     document.getElementById("skipBtn").disabled = true;
 }
 
+// Lock options after selection
 function lockOptions(selected) {
     const buttons = document.querySelectorAll("#options button");
 
@@ -197,11 +180,12 @@ function lockOptions(selected) {
     });
 }
 
+// Show answer feedback
 function showFeedback(record) {
     const feedback = document.getElementById("feedback");
 
     if (record.skipped) {
-        feedback.textContent = "Question skipped.";
+        feedback.textContent = "Question skipped. 0 points.";
     } else if (record.correct) {
         feedback.textContent = "Correct! +1 point";
     } else {
@@ -209,6 +193,7 @@ function showFeedback(record) {
     }
 }
 
+// Skip question
 function skipQuestion() {
     const index = quizData.index;
 
@@ -224,6 +209,7 @@ function skipQuestion() {
     nextQuestion();
 }
 
+// Move to next question
 function nextQuestion() {
     if (!quizData.answers[quizData.index]) {
         alert("Please select an answer or skip this question.");
@@ -240,18 +226,21 @@ function nextQuestion() {
     }
 }
 
+// Finish quiz
 function finishQuiz() {
     quizData.completed = true;
     saveProgress();
     showResult();
 }
 
+// Show final result and answer review
 function showResult() {
     const answers = quizData.answers;
 
     const correct = answers.filter(a => a && a.correct).length;
     const skipped = answers.filter(a => a && a.skipped).length;
     const wrong = answers.filter(a => a && !a.correct && !a.skipped).length;
+
     const score = correct - wrong;
 
     let review = "";
@@ -261,16 +250,19 @@ function showResult() {
 
         if (!a) return;
 
-        const correctAnswer = q.options.find((option, index) =>
-            isCorrect(index, q.answer, q.options)
-        );
+        const correctAnswer = q.options[Number(q.answer)];
 
         review += `
             <div style="text-align:left;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:8px;">
-                <strong>Q${i + 1}. ${escapeHTML(q.english)}</strong>
-                <p>${escapeHTML(q.hindi)}</p>
-                <p>Your answer: ${a.skipped ? "Skipped" : escapeHTML(q.options[a.selected])}</p>
+                <strong>Q${i + 1}. ${escapeHTML(q.en)}</strong>
+                <p>${escapeHTML(q.hi)}</p>
+
+                <p>Your answer:
+                    ${a.skipped ? "Skipped" : escapeHTML(q.options[a.selected])}
+                </p>
+
                 <p>Correct answer: ${escapeHTML(correctAnswer)}</p>
+
                 <p>${a.correct ? "Correct" : a.skipped ? "Skipped" : "Wrong"}</p>
             </div>
         `;
@@ -279,18 +271,18 @@ function showResult() {
     main.innerHTML = `
         <div class="quiz-card">
             <h2>Quiz Completed!</h2>
+
             <h1>${score} / ${TOTAL_QUESTIONS}</h1>
+
             <p>Correct Answers: ${correct}</p>
             <p>Wrong Answers: ${wrong}</p>
             <p>Skipped Questions: ${skipped}</p>
+
             <h3>Answer Review</h3>
+
             ${review}
+
             <p>Come back tomorrow for your next Daily Challenge!</p>
         </div>
     `;
-}
-
-// Restore completed result or homepage
-if (quizData && quizData.completed) {
-    // Result is shown when Start Quiz is clicked.
 }
