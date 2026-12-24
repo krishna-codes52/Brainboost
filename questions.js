@@ -1,4 +1,4 @@
-const questionBank = [
+window.questionBank = [
 {
 en: "What is the capital of India?",
 hi: "भारत की राजधानी क्या है?",
