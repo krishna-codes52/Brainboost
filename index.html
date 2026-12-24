@@ -3,33 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BrainBoost - GK Challenge</title>
+    <meta name="theme-color" content="#080e1d">
+    <title>BrainBoost | Learn. Play. Grow.</title>
+    <meta name="description" content="Challenge your knowledge with BrainBoost daily GK quizzes in English and Hindi.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>🧠 BrainBoost</h1>
-        <p>Challenge Your Knowledge</p>
-    </header>
+<header class="navbar">
+    <a href="#" class="brand">
+        <span class="brand-icon">🧠</span>
+        Brain<span>Boost</span>
+    </a>
 
-    <main>
-        <h2>Welcome to BrainBoost!</h2>
-        <p>Test your General Knowledge every day.</p>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#features">Features</a>
+    </nav>
 
-        <div class="quiz-card">
-            <h3>Daily GK Challenge</h3>
-            <p>35 Questions | 35 Marks</p>
-            <p>English + Hindi</p>
-            <button onclick="startQuiz()">Start Quiz</button>
+    <a href="#challenge" class="nav-button">Play Quiz ↗️</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">
+            <span class="live-dot"></span>
+            YOUR DAILY KNOWLEDGE DESTINATION
         </div>
-    </main>
 
-    <footer>
-        <p>©️ 2026 BrainBoost</p>
-    </footer>
-    <script src="questions.js"></script>
-    <script src="script.js"></script>
+        <h1>
+            Train Your Brain.<br>
+            <span>Expand Your World.</span>
+        </h1>
+
+        <p class="hero-description">
+            Knowledge is your superpower. Challenge yourself every day
+            with exciting GK questions in English and Hindi.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#challenge" class="primary-button">
+                Explore Daily Quiz <span>→</span>
+            </a>
+            <a href="#categories" class="secondary-button">
+                Explore Categories
+            </a>
+        </div>
+
+        <div class="hero-points">
+            <span>✓ Daily Challenges</span>
+            <span>✓ English + हिंदी</span>
+            <span>✓ Learn Every Day</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="glow"></div>
+
+        <div class="brain-card">
+            <div class="brain-top">
+                <span>✦ BRAINBOOST</span>
+                <span class="online-label">● ACTIVE</span>
+            </div>
+
+            <div class="brain-emoji">🧠</div>
+
+            <h2>Knowledge<br>Starts Here.</h2>
+            <p>One challenge. Endless learning.</p>
+
+            <div class="mini-progress">
+                <div><span>Daily Challenge</span><strong>35 Qs</strong></div>
+                <div class="progress-line"><span></span></div>
+            </div>
+
+            <div class="floating-tag">⚡ Keep Learning</div>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <strong>35</strong>
+        <span>Daily Questions</span>
+    </div>
+    <div class="stat">
+        <strong>02</strong>
+        <span>Languages</span>
+    </div>
+    <div class="stat">
+        <strong>04</strong>
+        <span>MCQ Options</span>
+    </div>
+    <div class="stat">
+        <strong>∞</strong>
+        <span>Learning Opportunities</span>
+    </div>
+</section>
+
+<section class="challenge-section" id="challenge">
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">TODAY'S CHALLENGE</span>
+            <h2>Ready to test your knowledge?</h2>
+            <p>35 questions. One challenge. How much do you know?</p>
+        </div>
+        <span class="challenge-icon">🏆</span>
+    </div>
+
+    <div class="challenge-card">
+        <div class="challenge-info">
+            <span class="challenge-label">✦ DAILY GK CHALLENGE</span>
+            <h3>Your next learning adventure starts here.</h3>
+            <p>
+                Answer today's questions, improve your knowledge
+                and challenge yourself.
+            </p>
+
+            <button class="primary-button start-button" onclick="startQuiz()">
+                Start Today's Quiz <span>→</span>
+            </button>
+        </div>
+
+        <div class="challenge-details">
+            <div><span>📝</span><strong>35</strong><small>Questions</small></div>
+            <div><span>🌐</span><strong>2</strong><small>Languages</small></div>
+            <div><span>🎯</span><strong>35</strong><small>Max Marks</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="categories-section" id="categories">
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">EXPLORE & LEARN</span>
+            <h2>Knowledge has no boundaries.</h2>
+            <p>Explore different areas of general knowledge.</p>
+        </div>
+    </div>
+
+    <div class="category-grid">
+        <article class="category-card">
+            <span class="category-icon">🌍</span>
+            <h3>World GK</h3>
+            <p>Discover countries, capitals and world facts.</p>
+            <span class="category-arrow">↗️</span>
+        </article>
+
+        <article class="category-card">
+            <span class="category-icon">🔬</span>
+            <h3>Science</h3>
+            <p>Explore discoveries, inventions and science.</p>
+            <span class="category-arrow">↗️</span>
+        </article>
+
+        <article class="category-card">
+            <span class="category-icon">🏛️</span>
+            <h3>History</h3>
+            <p>Learn about events that shaped our world.</p>
+            <span class="category-arrow">↗️</span>
+        </article>
+
+        <article class="category-card">
+            <span class="category-icon">🏏</span>
+            <h3>Sports</h3>
+            <p>Test your knowledge of games and athletes.</p>
+            <span class="category-arrow">↗️</span>
+        </article>
+
+        <article class="category-card">
+            <span class="category-icon">💻</span>
+            <h3>Technology</h3>
+            <p>Explore computers, AI and innovation.</p>
+            <span class="category-arrow">↗️</span>
+        </article>
+
+        <article class="category-card">
+            <span class="category-icon">🇮🇳</span>
+            <h3>Indian GK</h3>
+            <p>Discover India's culture, geography and facts.</p>
+            <span class="category-arrow">↗️</span>
+        </article>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="section-heading centered">
+        <span class="section-tag">WHY BRAINBOOST?</span>
+        <h2>Make every day count.</h2>
+        <p>A smarter way to learn something new every day.</p>
+    </div>
+
+    <div class="features-grid">
+        <article class="feature-card">
+            <span>📅</span>
+            <h3>Daily Learning</h3>
+            <p>Come back every day for a fresh GK challenge.</p>
+        </article>
+
+        <article class="feature-card">
+            <span>🌐</span>
+            <h3>Bilingual Experience</h3>
+            <p>Learn through English questions with Hindi translations.</p>
+        </article>
+
+        <article class="feature-card">
+            <span>📊</span>
+            <h3>Track Your Score</h3>
+            <p>Check your correct, incorrect and skipped answers.</p>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <a href="#home" class="brand">
+        <span class="brand-icon">🧠</span>
+        Brain<span>Boost</span>
+    </a>
+
+    <p>Learn. Play. Grow. — Knowledge makes you stronger.</p>
+    <small>©️ 2026 BrainBoost. Built for curious minds.</small>
+</footer>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+
 </body>
 </html>
